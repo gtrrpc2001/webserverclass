@@ -1,0 +1,19 @@
+{
+  "name": "webserverclass",
+  "version": "1.0.0",
+  "description": "A small Node.js REST API demonstrating project CRUD operations",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "nodejs",
+    "rest-api",
+    "crud"
+  ],
+  "license": "ISC"
+}
