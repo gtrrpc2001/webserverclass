@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sample-001",
+    "title": "모두의 파이썬",
+    "author": "이승찬",
+    "isbn": "9791163030911",
+    "category": "프로그래밍",
+    "status": "대여 가능"
+  },
+  {
+    "id": "sample-002",
+    "title": "클린 코드",
+    "author": "로버트 C. 마틴",
+    "isbn": "9788966260959",
+    "category": "프로그래밍",
+    "status": "대여 중"
+  },
+  {
+    "id": "sample-003",
+    "title": "데미안",
+    "author": "헤르만 헤세",
+    "isbn": "9788937460449",
+    "category": "소설",
+    "status": "대여 가능"
+  }
+]

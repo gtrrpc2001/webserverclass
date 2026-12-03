@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>책뜰 | 도서 관리</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="책뜰 홈"><span class="brand-icon">책</span> 책뜰</a>
+        <span class="topbar-note">우리의 작은 도서관</span>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">LIBRARY DASHBOARD</p>
+          <h1>도서 관리</h1>
+          <p class="subtitle">책의 정보를 한곳에서 간편하게 관리해 보세요.</p>
+        </div>
+        <button class="primary-button" id="add-book" type="button"><span aria-hidden="true">＋</span> 도서 등록</button>
+      </section>
+
+      <section class="stats" aria-label="도서 현황">
+        <article class="stat-card"><span>전체 도서</span><strong id="total-count">0</strong><small>등록된 책</small></article>
+        <article class="stat-card"><span>대여 가능</span><strong id="available-count">0</strong><small>지금 빌릴 수 있어요</small></article>
+        <article class="stat-card"><span>대여 중</span><strong id="borrowed-count">0</strong><small>다시 돌아올 책</small></article>
+      </section>
+
+      <section class="library-card">
+        <div class="library-heading">
+          <div><h2>내 서재</h2><p>등록한 도서를 확인하고 관리하세요.</p></div>
+          <label class="search-box">
+            <span class="sr-only">도서 검색</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="책 제목, 저자 검색">
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>도서 정보</th><th>ISBN</th><th>카테고리</th><th>대여 상태</th><th><span class="sr-only">관리</span></th></tr></thead>
+            <tbody id="book-list"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">⌕</div>
+            <strong>도서가 없습니다</strong>
+            <p>검색어를 바꾸거나 새 도서를 등록해 보세요.</p>
+          </div>
+        </div>
+        <p class="result-count" id="result-count"></p>
+      </section>
+
+      <footer>책을 사랑하는 사람들을 위한 작은 도서관 <span>·</span> Node.js 도서 관리 시스템</footer>
+    </main>
+
+    <dialog id="book-dialog">
+      <form id="book-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">BOOK DETAILS</p><h2 id="dialog-title">새 도서 등록</h2></div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="닫기">×</button>
+        </div>
+        <input id="book-id" type="hidden">
+        <label>도서명<input name="title" maxlength="120" placeholder="예: 모던 자바스크립트" required></label>
+        <label>저자<input name="author" maxlength="120" placeholder="저자 이름" required></label>
+        <label>ISBN<input name="isbn" maxlength="120" placeholder="ISBN 번호" required></label>
+        <label>카테고리<input name="category" maxlength="120" placeholder="예: 프로그래밍" required></label>
+        <label>대여 상태<select name="status"><option>대여 가능</option><option>대여 중</option></select></label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-dialog" type="button">취소</button>
+          <button class="primary-button" type="submit">저장하기</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "book-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js 기반 도서 관리 웹 프로젝트",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "deliverables": "node scripts/build-deliverables.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
